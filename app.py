@@ -1181,11 +1181,11 @@ if can_access_admin_dashboard():
             new_id = st.text_input("New Item ID - unique", key="new_item_id")
             new_name = st.text_input("New Item Name", key="new_item_name")
             new_type = st.selectbox("Item Type", ["Dress", "Jewellery", "Footwear"], key="new_type")
-new_gender = st.selectbox("Gender", ["Female", "Male"], key="new_gender")
-new_category = ""
-if new_type == "Dress":
-    new_category = st.selectbox("Category", ["Traditional", "Indo-Western", "Western"], key="new_category")
-new_photo = st.file_uploader("Upload Photo", type=["jpg", "png", "jpeg"], key="new_photo")
+            new_gender = st.selectbox("Gender", ["Female", "Male"], key="new_gender")
+            new_category = ""
+            if new_type == "Dress":
+            new_category = st.selectbox("Category", ["Traditional", "Indo-Western", "Western"], key="new_category")
+            new_photo = st.file_uploader("Upload Photo", type=["jpg", "png", "jpeg"], key="new_photo")
 if st.button("Add Inventory Log", key="add_wardrobe", use_container_width=True):
                 require_admin(); log_action(st.session_state.user_id, st.session_state.user_email, "WARDROBE_ADD", new_id, new_name)
                 st.success(f"Logged {new_id} - Add image to images folder and entry in FINAL_MAPPING_DATA")
