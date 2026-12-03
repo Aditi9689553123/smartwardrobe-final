@@ -175,7 +175,6 @@ def render_auth_gate():
                 st.session_state.authenticated = True; st.session_state.user_role = user["role"]; st.session_state.user_email = user["email"]; st.session_state.user_id = user["id"]; st.session_state.user_name = user["username"]
                 st.success(f"Welcome {user['username']} - {user['role']}"); st.rerun()
             else: st.error("Invalid credentials or disabled")
-        st.info(f"Initial Super Admin: {SUPER_ADMIN_EMAIL} / Aditi@123")
     with tab_signup:
         new_email = st.text_input("New Email", key="signup_email"); new_user = st.text_input("Username", key="signup_user"); new_pwd = st.text_input("New Password", type="password", key="signup_pwd"); confirm = st.text_input("Confirm Password", type="password", key="signup_confirm")
         if st.button("Create Account - User Role Only", use_container_width=True, key="btn_signup"):
