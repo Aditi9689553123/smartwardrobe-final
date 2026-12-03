@@ -206,7 +206,7 @@ light_base_css = """
 .poster-img-small { animation: aestheticFloat 3s ease-in-out infinite; }
 .poster-img-small img { max-height:150px!important; width:auto!important; object-fit:contain; border-radius:12px; margin:auto; display:block; border:1px solid #F0E6D3; background:white; padding:5px; }
 .poster-item { background:#FFFEF9; border:1px solid #F0E6D3; border-radius:12px; padding:14px; margin-bottom:12px; font-size:13.5px; line-height:1.8; text-align:left; color:#000; font-family:'Inter', sans-serif; animation: softFadeIn 0.8s ease-out backwards; }
-.poster-title { font-family:'Times New Roman', serif; font-size:30px; letter-spacing:5px; margin:0; font-weight:700; color:#000; animation: shimmerText 3s ease-in-out infinite; }
+.poster-title { font-family:'Times New Roman', serif; font-size:22px; letter-spacing:5px; margin:0; font-weight:700; color:#000; animation: shimmerText 3s ease-in-out infinite; }
 .poster-subtitle { font-family:'Great Vibes', cursive; color:#000; margin:4px 0; font-size:22px; animation: fadeInHandwriting 1.2s ease-out; }
 .beige-heart { color:#D8CAB8; font-size:18px; display:inline-block; animation: beigePulse 2s ease-in-out infinite; }
 .wishlist-logo-btn { display:inline-flex; align-items:center; gap:8px; background:white; border:1.5px solid #E0E0E0; border-radius:20px; padding:8px 16px; text-decoration:none; font-size:13px; font-weight:700; color:#000; margin:4px; box-shadow:0 2px 6px rgba(0,0,0,0.08); animation: logoBounce 2s ease-in-out infinite; transition: all 0.3s ease; }
