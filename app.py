@@ -985,7 +985,7 @@ avoid_dict={"Pear":"Avoid tight bottoms","Hourglass":"Avoid oversized","Rectangl
 color_dict={"Fair":"Pastel Pink, Lavender","Wheatish":"Mustard, Olive, Teal - Best Indian tone!","Dusky":"Royal Blue, Emerald","Deep":"Cobalt Blue, Ruby Red"}
 why_dict={"Pear":"bright on top for balance","Hourglass":"Define waist","Rectangle":"Use belt","Apple":"V-neck slim look"}
 render_hero_banner(is_dark)
-st.markdown(f"""<style>.hero-title{{font-size:36px !important;white-space:nowrap !important;text-align:center;}}@media(max-width:600px){{.hero-title{{font-size:22px !important;}}}}</style><div class="hero-title">Hi {user_name}! Your Personal Stylist</div>""", unsafe_allow_html=True)
+st.markdown(f"""<style>.hero-title{{font-size:36px !important;white-space:nowrap !important;text-align:center;}}@media(max-width:768px){{.hero-title{{font-size:22px !important;}}}}</style><div class="hero-title">Hi {user_name}! Your Personal Stylist</div>""", unsafe_allow_html=True)
 st.caption(f"Your Shape: {body_shape} | Skin Tone: {skin_tone} | Gender: {gender} | Undertone: {undertone} | Style: {style} | Season: {season} | Occasion: {occasion} | Logged as {st.session_state.user_email} - {st.session_state.user_role}")
 st.success(f"You selected {skin_tone}: {', '.join(my_best_colors)} | Theme: {theme.title()} | 180 Items | Role {st.session_state.user_role}")
 col1,col2,col3,col4=st.columns(4)
