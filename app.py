@@ -1189,7 +1189,7 @@ if can_access_admin_dashboard():
 if st.button("Add Inventory Log", key="add_wardrobe", use_container_width=True):
                 require_admin(); log_action(st.session_state.user_id, st.session_state.user_email, "WARDROBE_ADD", new_id, new_name)
                 st.success(f"Logged {new_id} - Add image to images folder and entry in FINAL_MAPPING_DATA")
-        with tab_logs:
+with tab_logs:
             st.subheader("Activity Logs - Restricted to Admins - No passwords")
             require_admin()
             logs = get_logs(100)
