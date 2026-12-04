@@ -1055,13 +1055,38 @@ def score_dress(d):
     if season in d.get("season", []) or "All Season" in d.get("season", []): s+=2
     if occasion in d.get("occasion", []): s+=2
     return s
+def show_one_item_4_styles():
+    st.subheader("✨ One Item → 4 Styles")
+    st.write("Upload one item and I will create 4 different styles for you!")
+
+    uploaded = st.file_uploader("Upload a photo of your item", type=["jpg", "jpeg", "png"], key="one_item_upload")
+    item_type = st.selectbox("What is this item?", ["Top / Shirt", "Jeans / Pant", "Saree", "Kurti", "Dress", "Jacket", "Skirt"])
+    
+    if uploaded is not None:
+        st.image(uploaded, caption="Your Item", width=250)
+        if st.button("Create 4 Styles ✨"):
+            styles = {
+                "1. Casual Daily Look": f"{item_type} + white sneakers + light denim jacket. Perfect for daily wear.",
+                "2. Formal / Office Look": f"{item_type} + black blazer + formal shoes + minimal jewellery. Classy for office.",
+                "3. Festive / Party Look": f"{item_type} + golden jhumke + heels + clutch. Perfect for functions / parties.",
+                "4. Street / Trendy Look": f"{item_type} + oversized jacket + chunky sneakers + sunglasses. Trendy for reels."
+            }
+            col1, col2 = st.columns(2)
+            cols = [col1, col2, col1, col2]
+            for i, (title, desc) in enumerate(styles.items()):
+                with cols[i]:
+                    st.markdown(f"### {title}")
+                    st.write(desc)
+                    st.divider()
+    else:
+        st.info("First upload a photo, then your 4 styles will appear.")
 def get_shop_links(name):
     q = urllib.parse.quote_plus(name)
     return {"Meesho": f"https://www.meesho.com/search?q={q}","Flipkart": f"https://www.flipkart.com/search?q={q}","Amazon": f"https://www.amazon.in/s?k={q}"}
 if can_access_admin_dashboard():
-    tab1,tab2,tab3,tab_admin=st.tabs(["AI Suggestions - Close-up","Full Almira View - Correct Names","My Wishlist + Shopping","Admin Dashboard"])
+tab1, tab2, tab3, tab4 = st.tabs(["AI Suggestions - Close-up", "Full Almira View - Correct Names", "My Wishlist + Shopping", "Admin Dashboard", "One Item -> 4 Styles"])
 else:
-    tab1,tab2,tab3=st.tabs(["AI Suggestions - Close-up","Full Almira View - Correct Names","My Wishlist + Shopping"])
+tab1, tab2, tab3, tab4 = st.tabs(["AI Suggestions - Close-up", "Full Almira View - Correct Names", "My Wishlist + Shopping", "One Item -> 4 Styles"])
 with tab1:
     if find_btn:
         filtered = [d for d in wardrobe if d["gender"]==gender and d["style"]==style]
@@ -1139,8 +1164,10 @@ with tab3:
             st.markdown(f"**{w_idx+1}. {name}** | {w.get('type','Dress')}")
             st.markdown(f"""<div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;"><a href="{links['Meesho']}" target="_blank" class="wishlist-logo-btn"><img src="{LOGOS['Meesho']}"> Meesho</a><a href="{links['Flipkart']}" target="_blank" class="wishlist-logo-btn"><img src="{LOGOS['Flipkart']}"> Flipkart</a><a href="{links['Amazon']}" target="_blank" class="wishlist-logo-btn"><img src="{LOGOS['Amazon']}"> Amazon</a></div>""", unsafe_allow_html=True)
     if st.button("Clear Wishlist", use_container_width=True): st.session_state.wishlist=[]; st.session_state.complete_look={"dress":None,"jewellery":None,"footwear":None,"color":None,"dress_img":None,"jewellery_img":None,"footwear_img":None}; st.session_state.show_poster=False; st.rerun()
-if can_access_admin_dashboard():
-    with tab_admin:
+    if can_access_admin_dashboard():
+with tab4:
+    show_one_item_4_styles()
+with tab_admin:
         require_admin()
         st.markdown(f"<h2>Admin Dashboard - {st.session_state.user_name} ({st.session_state.user_role})</h2>", unsafe_allow_html=True)
         tab_overview, tab_users, tab_wardrobe, tab_logs = st.tabs(["Overview", "User Management", "Wardrobe Management", "Activity Logs"])
